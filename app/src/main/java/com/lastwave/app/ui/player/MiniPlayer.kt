@@ -471,15 +471,9 @@ internal fun MiniPlayer(
                 )
                 .clickable(interactionSource = barInteraction, indication = null, onClick = onExpand),
             ) {
-                Column(
-                    modifier = if (edgeToEdge) {
-                        Modifier.windowInsetsPadding(
-                            WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
-                        )
-                    } else {
-                        Modifier
-                    },
-                ) {
+                // Insets are applied by positionedModifier so the floating pill
+                // remains a single, correctly inset surface rather than double-padding.
+                Column {
                     Row(
                         Modifier.fillMaxWidth()
                             .padding(horizontal = 12.dp, vertical = 8.dp)
