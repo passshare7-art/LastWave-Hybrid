@@ -271,7 +271,7 @@ fun AlbumDetailScreen(
                                                     haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
                                                     onOpenArtist(artName, if (splitArtists.size == 1) data.artistBrowseId else null)
                                                 },
-                                                shape = RoundedCornerShape(12.dp),
+                                                shape = CircleShape,
                                                 color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
                                             ) {
                                                 Text(
