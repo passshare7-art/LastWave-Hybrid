@@ -177,17 +177,6 @@ private fun heroPillShape(
     )
 }
 
-private fun connectedShape(index: Int, count: Int): RoundedCornerShape {
-    val outer = 24.dp
-    val inner = 6.dp
-    return RoundedCornerShape(
-        topStart = if (index == 0) outer else inner,
-        bottomStart = if (index == 0) outer else inner,
-        topEnd = if (index == count - 1) outer else inner,
-        bottomEnd = if (index == count - 1) outer else inner,
-    )
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlaylistScreen(
@@ -342,7 +331,7 @@ fun PlaylistScreen(
                 },
             )
 
-            // Material 3 Expressive connected toggle button group for playlist filters
+            // Individually spaced Material 3 Expressive filter pills
             val filterEntries = PlaylistFilter.entries
             val filterColors = FilledTonalToggleButtonDefaults.filledTonalToggleButtonColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
