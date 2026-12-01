@@ -1920,9 +1920,10 @@ internal fun FullPlayer(
                                         Column(Modifier.weight(1f)) {
                                             Text(
                                                 track.title,
-                                                style = MaterialTheme.typography.headlineSmall.copy(
-                                                    letterSpacing = (-0.35).sp,
-                                                    fontWeight = FontWeight.ExtraBold,
+                                                style = MaterialTheme.typography.titleLarge.copy(
+                                                    fontSize = 20.sp,
+                                                    letterSpacing = (-0.2).sp,
+                                                    fontWeight = FontWeight.Bold,
                                                 ),
                                                 color = Color.White,
                                                 maxLines = 1,
@@ -1944,8 +1945,8 @@ internal fun FullPlayer(
                                                 splitArtists.forEachIndexed { index, artName ->
                                                     Text(
                                                         text = artName,
-                                                        style = MaterialTheme.typography.titleMedium.copy(
-                                                            fontSize = 17.sp,
+                                                        style = MaterialTheme.typography.titleLarge.copy(
+                                                            fontSize = 20.sp,
                                                             fontWeight = FontWeight.Medium,
                                                         ),
                                                         color = Color.White.copy(alpha = 0.72f),
