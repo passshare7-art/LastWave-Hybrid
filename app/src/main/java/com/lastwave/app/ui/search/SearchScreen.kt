@@ -1112,20 +1112,14 @@ private fun SearchFilterPills(
         modifier = modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        tabs.forEachIndexed { index, (tab, labelRes) ->
+        tabs.forEach { (tab, labelRes) ->
             val selected = selectedTab == tab
-            val shapes = when (index) {
-                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                tabs.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-            }
             FilledTonalToggleButton(
                 checked = selected,
                 onCheckedChange = { onTabSelected(tab) },
-                shapes = shapes,
                 colors = colors,
                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
                 modifier = Modifier.height(36.dp),
