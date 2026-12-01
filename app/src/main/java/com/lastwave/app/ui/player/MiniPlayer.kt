@@ -379,6 +379,9 @@ internal fun MiniPlayer(
 ) {
     val context = LocalContext.current
     val track = state.current ?: return
+    // Keep the BitChord-facing presentation layer on LastWave track data;
+    // remember the small metadata projection by track identity, not progress.
+    val trackUi = remember(track) { track.toHybridTrackUi() }
     val windowActive = rememberPlayerWindowActive()
     // Haptics for every mini-player control and swipe gesture.
     val miniHaptic = LocalHapticFeedback.current
@@ -497,7 +500,7 @@ internal fun MiniPlayer(
                             Modifier.weight(1f).padding(start = 10.dp, end = 8.dp),
                         ) {
                             Text(
-                                track.title,
+                                trackUi.title,
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -506,7 +509,7 @@ internal fun MiniPlayer(
                                 modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
                             )
                             Text(
-                                track.artist,
+                                trackUi.artist,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
