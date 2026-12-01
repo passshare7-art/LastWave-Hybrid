@@ -1283,16 +1283,16 @@ private fun ArtistAlbumCard(
 ) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        modifier = Modifier.width(150.dp),
+        modifier = Modifier.width(156.dp),
     ) {
         Column(Modifier.padding(10.dp)) {
             Box(
                 modifier = Modifier
-                    .size(130.dp)
-                    .clip(RoundedCornerShape(14.dp)),
+                    .size(136.dp)
+                    .clip(RoundedCornerShape(16.dp)),
             ) {
                 ArtworkImage(
                     name = item.title,
@@ -1350,10 +1350,10 @@ private fun SimilarArtistCard(
 ) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        modifier = Modifier.width(130.dp),
+        modifier = Modifier.width(136.dp),
     ) {
         Column(
             modifier = Modifier.padding(10.dp),
@@ -1361,7 +1361,7 @@ private fun SimilarArtistCard(
         ) {
             Box(
                 modifier = Modifier
-                    .size(90.dp)
+                    .size(92.dp)
                     .clip(CircleShape),
             ) {
                 if (!artist.artworkUrl.isNullOrBlank()) {
