@@ -351,12 +351,16 @@ internal fun hapticClick(
 internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTranslucent: Boolean = false) {
     val prevInteraction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     val isPrevPressed by prevInteraction.collectIsPressedAsState()
-    val prevScale by animateFloatAsState(if (isPrevPressed) 0.85f else 1.0f, ExpressiveMotion.spatialSpring(), label = "prevScale")
+    val prevScale by animateFloatAsState(
+        if (isPrevPressed) 0.88f else 1f,
+        ExpressiveMotion.spatialSpring(),
+        label = "prevScale",
+    )
 
     val playInteraction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     val isPlayPressed by playInteraction.collectIsPressedAsState()
     val playScale by animateFloatAsState(
-        targetValue = if (isPlayPressed) 0.88f else 1.0f,
+        if (isPlayPressed) 0.9f else 1f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessMediumLow,
@@ -366,121 +370,74 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
 
     val nextInteraction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     val isNextPressed by nextInteraction.collectIsPressedAsState()
-    val nextScale by animateFloatAsState(if (isNextPressed) 0.85f else 1.0f, ExpressiveMotion.spatialSpring(), label = "nextScale")
+    val nextScale by animateFloatAsState(
+        if (isNextPressed) 0.88f else 1f,
+        ExpressiveMotion.spatialSpring(),
+        label = "nextScale",
+    )
 
-    // Adaptive transport row: fixed 58+188+58dp used to overflow narrow
-    // screens (320dp class + parent padding), clipping the side buttons so
-    // Next looked crushed against the edge. The pill now flexes between a
-    // legible floor and its design width; prev/next never clip on any
-    // screen size or Android version.
-    val sideSize = if (isTranslucent) 54.dp else 58.dp
-    val gapSize = if (isTranslucent) 18.dp else 16.dp
-    androidx.compose.foundation.layout.BoxWithConstraints(
+    // BitChord's Now Playing transport: three open glyph targets, with a
+    // clearly dominant play/pause control. LastWave remains the sole owner of
+    // transport actions and playback state.
+    Row(
         modifier = Modifier.fillMaxWidth(),
-        contentAlignment = Alignment.Center,
+        horizontalArrangement = Arrangement.SpaceAround,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        val pillWidth = (maxWidth - sideSize * 2 - gapSize * 2)
-            .coerceIn(112.dp, if (isTranslucent) 180.dp else 188.dp)
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(gapSize, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-        LiquidGlassSurface(
-            glassModifier = Modifier.liquidGlassChrome(CircleShape, LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = prevInteraction),
+        IconButton(
             onClick = hapticClick(action = player::previous),
             interactionSource = prevInteraction,
-            shape = CircleShape,
-            color = liquidGlassContainerColor(if (isTranslucent) Color.White.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.40f)),
-            contentColor = if (isTranslucent) Color.White.copy(alpha = 0.94f) else MaterialTheme.colorScheme.onSurface,
-            tonalElevation = 0.dp,
-            shadowElevation = 0.dp,
             modifier = Modifier
-                .size(sideSize)
-                .graphicsLayer {
-                    scaleX = prevScale
-                    scaleY = prevScale
-                },
+                .size(PLAYER_SKIP_TOUCH_SIZE)
+                .graphicsLayer { scaleX = prevScale; scaleY = prevScale },
         ) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.SkipPrevious, "Previous", Modifier.size(if (isTranslucent) 28.dp else 31.dp))
-            }
+            Icon(
+                Icons.Rounded.SkipPrevious,
+                contentDescription = "Previous",
+                tint = Color.White.copy(alpha = if (isTranslucent) 0.96f else 1f),
+                modifier = Modifier.size(PLAYER_SKIP_ICON_SIZE),
+            )
         }
-        val pillShape = RoundedCornerShape(100)
-        // Single source of truth for "glass is actually refracting": the
-        // container helper returns Transparent only when setting + device
-        // capability + backdrop all hold. The old contentColor checked only
-        // the *setting*, so setting-ON with an inactive effect (incapable
-        // device, missing backdrop) rendered a white icon on the solid-white
-        // fallback below â€” the "whole white" play button. Gating content on
-        // the same active flag closes that mismatch for every path.
-        val isPillGlassActive = LocalLiquidGlass.current &&
-            isLiquidGlassBackdropSupported() &&
-            LocalLiquidGlassBackdrop.current != null
-        LiquidGlassSurface(
-            glassModifier = Modifier.liquidGlassChrome(pillShape, LocalLiquidGlass.current, LiquidGlassPreset.FloatingControls, interactionSource = playInteraction),
-            onClick = hapticClick(if (state.isPlaying) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn, player::togglePlayPause),
-            interactionSource = playInteraction,
-            shape = pillShape,
-            // Fallback matches the sibling prev/next buttons (14% white veil,
-            // never solid white): on the full player's dark scrim the white
-            // icon stays readable with or without refraction.
-            color = liquidGlassContainerColor(if (isTranslucent) Color.White.copy(alpha = 0.14f) else MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)),
-            contentColor = if (isPillGlassActive) {
-                if (isTranslucent) Color.White else MaterialTheme.colorScheme.primary
-            } else if (isTranslucent) Color.White.copy(alpha = 0.94f) else MaterialTheme.colorScheme.onPrimary,
-            tonalElevation = 0.dp,
-            shadowElevation = 0.dp,
-            modifier = Modifier
-                .width(pillWidth)
-                .height(if (isTranslucent) 56.dp else 60.dp)
-                .graphicsLayer {
-                    scaleX = playScale
-                    scaleY = playScale
-                },
-        ) {
-            Row(
-                modifier = Modifier.fillMaxSize(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+
+        if (state.isBuffering) {
+            Box(Modifier.size(92.dp), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(
+                    color = Color.White,
+                    strokeWidth = 3.dp,
+                    modifier = Modifier.size(34.dp),
+                )
+            }
+        } else {
+            IconButton(
+                onClick = hapticClick(
+                    if (state.isPlaying) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn,
+                    player::togglePlayPause,
+                ),
+                interactionSource = playInteraction,
+                modifier = Modifier
+                    .size(92.dp)
+                    .graphicsLayer { scaleX = playScale; scaleY = playScale },
             ) {
-                if (state.isBuffering) {
-                    ExpressiveInlineLoadingIndicator(
-                        size = if (isTranslucent) 28.dp else 30.dp,
-                        color = androidx.compose.material3.LocalContentColor.current,
-                        strokeWidth = 3.dp,
-                    )
-                } else {
-                    AnimatedPlayPauseIcon(state.isPlaying, Modifier.size(if (isTranslucent) 28.dp else 30.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = if (state.isPlaying) "Pause" else "Play",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = androidx.compose.material3.LocalContentColor.current
-                    )
-                }
+                AnimatedPlayPauseIcon(
+                    state.isPlaying,
+                    Modifier.size(74.dp),
+                )
             }
         }
-        LiquidGlassSurface(
-            glassModifier = Modifier.liquidGlassChrome(CircleShape, LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = nextInteraction),
+
+        IconButton(
             onClick = hapticClick(action = player::next),
             interactionSource = nextInteraction,
-            shape = CircleShape,
-            color = liquidGlassContainerColor(if (isTranslucent) Color.White.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.40f)),
-            contentColor = if (isTranslucent) Color.White.copy(alpha = 0.94f) else MaterialTheme.colorScheme.onSurface,
-            tonalElevation = 0.dp,
-            shadowElevation = 0.dp,
             modifier = Modifier
-                .size(sideSize)
-                .graphicsLayer {
-                    scaleX = nextScale
-                    scaleY = nextScale
-                },
+                .size(PLAYER_SKIP_TOUCH_SIZE)
+                .graphicsLayer { scaleX = nextScale; scaleY = nextScale },
         ) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.SkipNext, "Next", Modifier.size(if (isTranslucent) 28.dp else 31.dp))
-            }
-        }
+            Icon(
+                Icons.Rounded.SkipNext,
+                contentDescription = "Next",
+                tint = Color.White.copy(alpha = if (isTranslucent) 0.96f else 1f),
+                modifier = Modifier.size(PLAYER_SKIP_ICON_SIZE),
+            )
         }
     }
 }
