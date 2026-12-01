@@ -46,5 +46,6 @@ Use BitChord's UI as the visual and interaction reference while retaining LastWa
 - First app-source slice is now implemented in `app/src/main/java/com/lastwave/app/ui/player/MiniPlayer.kt`: the glass mini-player uses BitChord's floating pill geometry, 40dp artwork, compact title/artist spacing, and plain 40dp play/next controls.
 - LastWave still owns the mini-player's playback callbacks, progress state, gestures, docking/morph integration, artwork loading, and player expansion. No BitChord playback/service classes were imported.
 - The main shell navigation now uses a full-width floating glass pill with evenly distributed LastWave tabs, while retaining LastWave tab selection, swipe-to-select, collapse behavior, and existing navigation destinations.
-- This is still a partial UI port only. Full player, library/search screens, and the shared LastWave-facing player adapter remain outstanding.
+- The full player's primary transport row now follows BitChord's open-glyph layout: evenly spaced previous/next controls and a dominant 74dp play/pause target, with LastWave's existing player actions, loading state, and haptics preserved.
+- The full-player port is still partial: artwork/hero composition, scrubber, utility/action rows, queue and lyrics surfaces have not yet been ported to BitChord's presentation. Library/search screens and the shared LastWave-facing player adapter remain outstanding.
 - Build verification has not yet been obtained; no successful CI run is being claimed. Device playback, FLAC, USB DAC, and login/session continuity remain unverified.
