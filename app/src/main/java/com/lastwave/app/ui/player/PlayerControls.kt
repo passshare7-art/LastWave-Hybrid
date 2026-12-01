@@ -388,14 +388,14 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
             onClick = hapticClick(action = player::previous),
             interactionSource = prevInteraction,
             modifier = Modifier
-                .size(PLAYER_SKIP_TOUCH_SIZE)
+                .size(53.dp)
                 .graphicsLayer { scaleX = prevScale; scaleY = prevScale },
         ) {
             Icon(
                 Icons.Rounded.SkipPrevious,
                 contentDescription = "Previous",
                 tint = Color.White.copy(alpha = if (isTranslucent) 0.96f else 1f),
-                modifier = Modifier.size(PLAYER_SKIP_ICON_SIZE),
+                modifier = Modifier.size(53.dp),
             )
         }
 
@@ -429,14 +429,14 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
             onClick = hapticClick(action = player::next),
             interactionSource = nextInteraction,
             modifier = Modifier
-                .size(PLAYER_SKIP_TOUCH_SIZE)
+                .size(53.dp)
                 .graphicsLayer { scaleX = nextScale; scaleY = nextScale },
         ) {
             Icon(
                 Icons.Rounded.SkipNext,
                 contentDescription = "Next",
                 tint = Color.White.copy(alpha = if (isTranslucent) 0.96f else 1f),
-                modifier = Modifier.size(PLAYER_SKIP_ICON_SIZE),
+                modifier = Modifier.size(53.dp),
             )
         }
     }
