@@ -376,6 +376,8 @@ fun PlayerHost(
     @Suppress("NAME_SHADOWING")
     val hideMiniPlayer = hideMiniPlayer || webContentScreen
     val state by viewModel.chromeState.collectAsStateWithLifecycle()
+    // Stable transport adapter: actions still delegate to LastWave's MusicPlayer.
+    val hybridPlayerActions = remember(viewModel.player) { viewModel.player.toHybridPlayerUiActions() }
     val autoMixView = state.deckBlendTelemetry.view
     if (autoMixView != null) {
         // Prepare cue windows while the mini player is shown, before the popup can be tapped.
@@ -603,9 +605,9 @@ fun PlayerHost(
                     state = state,
                     progressState = viewModel.miniProgressState,
                     onExpand = expandPlayer,
-                    onToggle = viewModel.player::togglePlayPause,
-                    onPrevious = viewModel.player::previous,
-                    onNext = viewModel.player::next,
+                    onToggle = hybridPlayerActions.onPlayPause,
+                    onPrevious = hybridPlayerActions.onPrevious,
+                    onNext = hybridPlayerActions.onNext,
                     onClose = viewModel.player::stopAndClear,
                     bottomPadding = miniBottomPadding,
                     edgeToEdge = !hasBottomNavigation,
