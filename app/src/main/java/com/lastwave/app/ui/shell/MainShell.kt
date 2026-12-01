@@ -1087,75 +1087,72 @@ private fun FloatingNavBar(
         return
     }
 
+    // BitChord's glass navigation is a wide floating pill. Keep LastWave's
+    // tab model, swipe-to-select bridge and haptics, while matching that
+    // full-width pill footprint instead of the compact centered dock.
+    val navShape = remember { RoundedCornerShape(percent = 50) }
     Box(
         modifier = modifier
             .windowInsetsPadding(
                 WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
             )
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        // No animateContentSize here: the dock pills already animate their own
-        // width and the FAB animates its enter/exit size. Animating this outer
-        // wrapper at the same time squeezes the Row mid-transition, clipping
-        // the dock to a narrow rectangle and pushing the FAB over the pill.
+            .padding(horizontal = 14.dp)
+            .padding(bottom = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
+        Surface(
+            shape = navShape,
+            color = liquidGlassContainerColor(
+                MaterialTheme.colorScheme.surfaceContainerHigh,
+                enabled = liquidGlass,
+                backdrop = backdrop,
+            ),
+            tonalElevation = if (liquidGlass) 0.dp else 6.dp,
+            shadowElevation = if (liquidGlass) 0.dp else 12.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .liquidGlassChrome(navShape, liquidGlass, LiquidGlassPreset.BottomNavigation, backdrop, interactionSource = dockInteraction),
         ) {
-            Surface(
-                shape = DockShape,
-                color = liquidGlassContainerColor(
-                    MaterialTheme.colorScheme.surfaceContainerHigh,
-                    enabled = liquidGlass,
-                    backdrop = backdrop,
-                ),
-                tonalElevation = if (liquidGlass) 0.dp else 6.dp,
-                shadowElevation = if (liquidGlass) 0.dp else 12.dp,
-                modifier = Modifier.liquidGlassChrome(DockShape, liquidGlass, LiquidGlassPreset.BottomNavigation, backdrop, interactionSource = dockInteraction),
-            ) {
-                Row(
-                    modifier = Modifier
-                        .pointerInput(tabs, selectedIndex) {
-                            val bridge = 8.dp.toPx()
-                            val hitIndex: (Offset) -> Int? = { pos ->
-                                glassNavBounds.entries
-                                    .firstOrNull { it.value.inflate(bridge).contains(pos) }
-                                    ?.key
-                            }
-                            awaitEachGesture {
-                                val down = awaitFirstDown(requireUnconsumed = false)
-                                val initialHit = hitIndex(down.position)
-                                if (initialHit != null && initialHit != selectedIndex) {
-                                    onSelect(initialHit)
-                                }
-                                while (true) {
-                                    val event = awaitPointerEvent()
-                                    val change = event.changes.firstOrNull { it.id == down.id }
-                                    if (change == null || !change.pressed) break
-                                    val currentHit = hitIndex(change.position)
-                                    if (currentHit != null && currentHit != selectedIndex) {
-                                        onSelect(currentHit)
-                                    }
-                                }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .pointerInput(tabs, selectedIndex) {
+                        val bridge = 8.dp.toPx()
+                        val hitIndex: (Offset) -> Int? = { pos ->
+                            glassNavBounds.entries
+                                .firstOrNull { it.value.inflate(bridge).contains(pos) }
+                                ?.key
+                        }
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            val initialHit = hitIndex(down.position)
+                            if (initialHit != null && initialHit != selectedIndex) onSelect(initialHit)
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val change = event.changes.firstOrNull { it.id == down.id }
+                                if (change == null || !change.pressed) break
+                                val currentHit = hitIndex(change.position)
+                                if (currentHit != null && currentHit != selectedIndex) onSelect(currentHit)
                             }
                         }
-                        .padding(horizontal = 8.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    tabs.forEachIndexed { index, tab ->
-                        val onClick = remember(index) { { onSelect(index) } }
-                        FloatingNavItem(
-                            label = androidx.compose.ui.res.stringResource(tab.labelRes),
-                            icon = tab.icon(),
-                            selected = selectedIndex == index,
-                            onClick = onClick,
-                            modifier = Modifier.onGloballyPositioned { coords ->
+                    }
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                tabs.forEachIndexed { index, tab ->
+                    val onClick = remember(index) { { onSelect(index) } }
+                    FloatingNavItem(
+                        label = androidx.compose.ui.res.stringResource(tab.labelRes),
+                        icon = tab.icon(),
+                        selected = selectedIndex == index,
+                        onClick = onClick,
+                        modifier = Modifier
+                            .weight(1f)
+                            .onGloballyPositioned { coords ->
                                 glassNavBounds[index] = coords.boundsInParent()
                             },
-                        )
-                    }
+                    )
                 }
             }
         }
