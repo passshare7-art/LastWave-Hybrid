@@ -86,7 +86,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p final_apk
-          VERSION=$(grep 'versionName = ' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\\1/')
+          VERSION=$(grep 'versionName = ' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
           if [ -z "$VERSION" ]; then VERSION="5.0.0"; fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           APK="app/build/outputs/apk/debug/app-debug.apk"
