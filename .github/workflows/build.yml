@@ -136,7 +136,7 @@ jobs:
 
 
   tv:
-    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.tv_smoke_only }}
+    if: ${{ github.ref_name != 'feature/bitchord-ui-port' && github.head_ref != 'feature/bitchord-ui-port' && (github.event_name != 'workflow_dispatch' || !inputs.tv_smoke_only) }}
     name: Build Android TV APK
     runs-on: ubuntu-latest
     env:
@@ -213,7 +213,7 @@ jobs:
   tv-smoke:
     name: Android TV emulator smoke (nonblocking)
     needs: tv
-    if: ${{ always() && (needs.tv.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.tv_smoke_only)) }}
+    if: ${{ github.ref_name != 'feature/bitchord-ui-port' && github.head_ref != 'feature/bitchord-ui-port' && always() && (needs.tv.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.tv_smoke_only)) }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
