@@ -432,11 +432,18 @@ fun AlbumDetailScreen(
                                 fontWeight = FontWeight.Bold,
                             )
                             data.trackCountText?.let { count ->
-                                Text(
-                                    text = count,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
+                                Surface(
+                                    shape = CircleShape,
+                                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                ) {
+                                    Text(
+                                        text = count,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
+                                    )
+                                }
                             }
                         }
                     }
