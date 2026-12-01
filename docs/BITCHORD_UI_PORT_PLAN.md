@@ -43,4 +43,7 @@ Use BitChord's UI as the visual and interaction reference while retaining LastWa
 - Hybrid fork exists at `passshare7-art/LastWave-Hybrid`.
 - Working branch: `feature/bitchord-ui-port`.
 - Repository metadata and source files have been inspected.
-- No app source files have been modified yet; this document records the integration boundary and implementation sequence.
+- First app-source slice is now implemented in `app/src/main/java/com/lastwave/app/ui/player/MiniPlayer.kt`: the glass mini-player uses BitChord's floating pill geometry, 40dp artwork, compact title/artist spacing, and plain 40dp play/next controls.
+- LastWave still owns the mini-player's playback callbacks, progress state, gestures, docking/morph integration, artwork loading, and player expansion. No BitChord playback/service classes were imported.
+- This is a partial UI port only. Navigation, full player, library/search screens, and adapters remain outstanding.
+- Build verification has not yet been obtained; no successful CI run is being claimed. Device playback, FLAC, USB DAC, and login/session continuity remain unverified.
