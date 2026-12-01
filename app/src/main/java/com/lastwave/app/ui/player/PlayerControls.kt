@@ -408,20 +408,22 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
                 )
             }
         } else {
-            IconButton(
-                onClick = hapticClick(
-                    if (state.isPlaying) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn,
-                    player::togglePlayPause,
-                ),
-                interactionSource = playInteraction,
-                modifier = Modifier
-                    .size(92.dp)
-                    .graphicsLayer { scaleX = playScale; scaleY = playScale },
-            ) {
-                AnimatedPlayPauseIcon(
-                    state.isPlaying,
-                    Modifier.size(74.dp),
-                )
+            CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides Color.White) {
+                IconButton(
+                    onClick = hapticClick(
+                        if (state.isPlaying) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn,
+                        player::togglePlayPause,
+                    ),
+                    interactionSource = playInteraction,
+                    modifier = Modifier
+                        .size(92.dp)
+                        .graphicsLayer { scaleX = playScale; scaleY = playScale },
+                ) {
+                    AnimatedPlayPauseIcon(
+                        state.isPlaying,
+                        Modifier.size(74.dp),
+                    )
+                }
             }
         }
 
