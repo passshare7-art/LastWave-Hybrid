@@ -780,11 +780,15 @@ internal fun SeekBar(
                 val width = size.width
                 val height = size.height
                 val centerY = height / 2f
-                val trackHeightPx = 14.dp.toPx()
+                // BitChord's Now Playing uses a fine, understated scrubber
+                // rather than a chunky progress capsule. Keep the 44dp gesture
+                // target and LastWave's Canvas/Slider semantics, but slim only
+                // the visible track and playhead.
+                val trackHeightPx = 6.dp.toPx()
                 val cornerRadius = CornerRadius(trackHeightPx / 2f, trackHeightPx / 2f)
-                val thumbWidthPx = 5.dp.toPx()
-                val thumbHeightPx = 38.dp.toPx()
-                val thumbClearancePx = 9.dp.toPx()
+                val thumbWidthPx = 3.dp.toPx()
+                val thumbHeightPx = 14.dp.toPx()
+                val thumbClearancePx = 5.dp.toPx()
                 val rawThumbCenterX = fraction * width
                 val thumbCenterX = if (width > thumbWidthPx) {
                     rawThumbCenterX.coerceIn(thumbWidthPx / 2f, width - thumbWidthPx / 2f)

@@ -54,7 +54,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalToggleButton
 import androidx.compose.material3.FilledTonalToggleButtonDefaults
@@ -175,17 +174,6 @@ private fun heroPillShape(
         topEnd = if (index == count - 1) outer else inner,
         bottomStart = if (index == 0 && !hasItemsBelow) outer else inner,
         bottomEnd = if (index == count - 1 && !hasItemsBelow) outer else inner,
-    )
-}
-
-private fun connectedShape(index: Int, count: Int): RoundedCornerShape {
-    val outer = 24.dp
-    val inner = 6.dp
-    return RoundedCornerShape(
-        topStart = if (index == 0) outer else inner,
-        bottomStart = if (index == 0) outer else inner,
-        topEnd = if (index == count - 1) outer else inner,
-        bottomEnd = if (index == count - 1) outer else inner,
     )
 }
 
@@ -343,7 +331,7 @@ fun PlaylistScreen(
                 },
             )
 
-            // Material 3 Expressive connected toggle button group for playlist filters
+            // Individually spaced Material 3 Expressive filter pills
             val filterEntries = PlaylistFilter.entries
             val filterColors = FilledTonalToggleButtonDefaults.filledTonalToggleButtonColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -356,23 +344,17 @@ fun PlaylistScreen(
                     .fillMaxWidth()
                     .horizontalScroll(rememberScrollState())
                     .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 0.dp),
-                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                filterEntries.forEachIndexed { index, filter ->
+                filterEntries.forEach { filter ->
                     val isSelected = selectedFilter == filter
-                    val shapes = when (index) {
-                        0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                        filterEntries.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                    }
                     FilledTonalToggleButton(
                         checked = isSelected,
                         onCheckedChange = {
                             haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
                             selectedFilter = filter
                         },
-                        shapes = shapes,
                         colors = filterColors,
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
                         modifier = Modifier.height(38.dp),
@@ -416,23 +398,23 @@ fun PlaylistScreen(
                         }
                     },
                     singleLine = true,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = CircleShape,
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        focusedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
                         unfocusedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .heightIn(min = 52.dp),
+                        .heightIn(min = 48.dp),
                 )
 
                 FilledTonalButton(
                     onClick = onOpenGenerator,
-                    shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(16.dp)),
+                    shapes = ButtonDefaults.shapes(shape = CircleShape),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                    modifier = Modifier.heightIn(min = 52.dp),
+                    modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     Icon(
                         Icons.Rounded.AutoAwesome,

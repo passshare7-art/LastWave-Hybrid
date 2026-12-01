@@ -1,0 +1,3 @@
+Mobile hybrid testing build
+
+The feature/bitchord-ui-port branch builds an Android debug APK for device testing with :app:assembleDebug. This intentionally avoids requiring a release keystore. The APK is signed with the Android Gradle debug signing configuration and is for private testing only, not public distribution. A permanent release signing key must be configured before producing a distributable release APK. Keep the TV build and TV emulator jobs skipped for this mobile-only branch.

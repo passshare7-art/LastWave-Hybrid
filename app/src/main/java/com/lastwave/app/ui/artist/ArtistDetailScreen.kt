@@ -505,22 +505,21 @@ fun ArtistDetailScreen(
                                 if (data.tags.isNotEmpty()) {
                                     val tags = data.tags.take(6)
                                     Row(
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .horizontalScroll(rememberScrollState()),
                                     ) {
-                                        tags.forEachIndexed { index, tag ->
-                                            val shape = connectedShape(index, tags.size)
+                                        tags.forEach { tag ->
                                             Surface(
                                                 onClick = { genreBridge.genreExplorer.explore(tag) },
-                                                shape = shape,
+                                                shape = CircleShape,
                                                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                                modifier = Modifier.height(38.dp),
+                                                modifier = Modifier.height(36.dp),
                                             ) {
                                                 Box(
                                                     contentAlignment = Alignment.Center,
-                                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                                    modifier = Modifier.padding(horizontal = 14.dp),
                                                 ) {
                                                     Text(
                                                         text = tag,
@@ -599,7 +598,7 @@ fun ArtistDetailScreen(
                                 Box {
                                     Surface(
                                         onClick = { sortMenuExpanded = true },
-                                        shape = RoundedCornerShape(16.dp),
+                                        shape = CircleShape,
                                         color = MaterialTheme.colorScheme.surfaceContainerHigh,
                                         tonalElevation = 2.dp,
                                         modifier = Modifier.height(34.dp),
@@ -1287,12 +1286,12 @@ private fun ArtistAlbumCard(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        modifier = Modifier.width(150.dp),
+        modifier = Modifier.width(156.dp),
     ) {
         Column(Modifier.padding(10.dp)) {
             Box(
                 modifier = Modifier
-                    .size(130.dp)
+                    .size(136.dp)
                     .clip(RoundedCornerShape(16.dp)),
             ) {
                 ArtworkImage(
@@ -1304,7 +1303,7 @@ private fun ArtistAlbumCard(
                 )
                 if (!item.year.isNullOrBlank()) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = CircleShape,
                         color = Color.Black.copy(alpha = 0.65f),
                         modifier = Modifier
                             .align(Alignment.BottomStart)
@@ -1354,7 +1353,7 @@ private fun SimilarArtistCard(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        modifier = Modifier.width(130.dp),
+        modifier = Modifier.width(136.dp),
     ) {
         Column(
             modifier = Modifier.padding(10.dp),
@@ -1362,7 +1361,7 @@ private fun SimilarArtistCard(
         ) {
             Box(
                 modifier = Modifier
-                    .size(90.dp)
+                    .size(92.dp)
                     .clip(CircleShape),
             ) {
                 if (!artist.artworkUrl.isNullOrBlank()) {

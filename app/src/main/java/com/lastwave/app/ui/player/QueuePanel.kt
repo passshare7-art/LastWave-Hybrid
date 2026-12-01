@@ -457,6 +457,23 @@ internal fun QueuePanel(
                     }
                 }
             }
+            if (state.queue.isNotEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.White.copy(alpha = 0.10f))
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                ) {
+                    Text(
+                        "${state.queue.size} TRACKS",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 0.8.sp,
+                        color = Color.White.copy(alpha = 0.82f),
+                    )
+                }
+                Spacer(Modifier.width(8.dp))
+            }
             IconButton(
                 onClick = {
                     userScrollHoldUntil = 0L

@@ -1752,7 +1752,7 @@ internal fun FullPlayer(
                                             )
 
                                             Surface(
-                                                shape = RoundedCornerShape(22.dp),
+                                                shape = RoundedCornerShape(20.dp),
                                                 color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.88f * sleeveAlpha),
                                                 tonalElevation = 6.dp * sleeveAlpha,
                                                 shadowElevation = if (state.isPlaying) 28.dp * sleeveAlpha else 12.dp * sleeveAlpha,
@@ -1769,7 +1769,7 @@ internal fun FullPlayer(
                                                 PlayerArtwork(
                                                     track = track,
                                                     modifier = Modifier.fillMaxSize(),
-                                                    corner = 22.dp,
+                                                    corner = 20.dp,
                                                     canvas = if (showSleeveCanvas) canvas else null,
                                                     isPlaying = state.isPlaying,
                                                     pausedForTransition = shownDismissY > 1f || currentTab != FullPlayerTab.NOW_PLAYING,
@@ -1920,9 +1920,10 @@ internal fun FullPlayer(
                                         Column(Modifier.weight(1f)) {
                                             Text(
                                                 track.title,
-                                                style = MaterialTheme.typography.headlineSmall.copy(
-                                                    letterSpacing = (-0.35).sp,
-                                                    fontWeight = FontWeight.ExtraBold,
+                                                style = MaterialTheme.typography.titleLarge.copy(
+                                                    fontSize = 20.sp,
+                                                    letterSpacing = (-0.2).sp,
+                                                    fontWeight = FontWeight.Bold,
                                                 ),
                                                 color = Color.White,
                                                 maxLines = 1,
@@ -1944,8 +1945,8 @@ internal fun FullPlayer(
                                                 splitArtists.forEachIndexed { index, artName ->
                                                     Text(
                                                         text = artName,
-                                                        style = MaterialTheme.typography.titleMedium.copy(
-                                                            fontSize = 17.sp,
+                                                        style = MaterialTheme.typography.titleLarge.copy(
+                                                            fontSize = 20.sp,
                                                             fontWeight = FontWeight.Medium,
                                                         ),
                                                         color = Color.White.copy(alpha = 0.72f),
