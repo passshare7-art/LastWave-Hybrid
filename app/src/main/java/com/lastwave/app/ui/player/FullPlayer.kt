@@ -1752,7 +1752,7 @@ internal fun FullPlayer(
                                             )
 
                                             Surface(
-                                                shape = RoundedCornerShape(22.dp),
+                                                shape = RoundedCornerShape(20.dp),
                                                 color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.88f * sleeveAlpha),
                                                 tonalElevation = 6.dp * sleeveAlpha,
                                                 shadowElevation = if (state.isPlaying) 28.dp * sleeveAlpha else 12.dp * sleeveAlpha,
@@ -1769,7 +1769,7 @@ internal fun FullPlayer(
                                                 PlayerArtwork(
                                                     track = track,
                                                     modifier = Modifier.fillMaxSize(),
-                                                    corner = 22.dp,
+                                                    corner = 20.dp,
                                                     canvas = if (showSleeveCanvas) canvas else null,
                                                     isPlaying = state.isPlaying,
                                                     pausedForTransition = shownDismissY > 1f || currentTab != FullPlayerTab.NOW_PLAYING,
