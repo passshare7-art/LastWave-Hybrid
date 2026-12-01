@@ -599,7 +599,7 @@ fun ArtistDetailScreen(
                                 Box {
                                     Surface(
                                         onClick = { sortMenuExpanded = true },
-                                        shape = RoundedCornerShape(16.dp),
+                                        shape = CircleShape,
                                         color = MaterialTheme.colorScheme.surfaceContainerHigh,
                                         tonalElevation = 2.dp,
                                         modifier = Modifier.height(34.dp),
@@ -1284,7 +1284,7 @@ private fun ArtistAlbumCard(
 ) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier.width(150.dp),
@@ -1293,7 +1293,7 @@ private fun ArtistAlbumCard(
             Box(
                 modifier = Modifier
                     .size(130.dp)
-                    .clip(RoundedCornerShape(16.dp)),
+                    .clip(RoundedCornerShape(14.dp)),
             ) {
                 ArtworkImage(
                     name = item.title,
@@ -1304,7 +1304,7 @@ private fun ArtistAlbumCard(
                 )
                 if (!item.year.isNullOrBlank()) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = CircleShape,
                         color = Color.Black.copy(alpha = 0.65f),
                         modifier = Modifier
                             .align(Alignment.BottomStart)
@@ -1351,7 +1351,7 @@ private fun SimilarArtistCard(
 ) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier.width(130.dp),
