@@ -409,19 +409,18 @@ internal fun MiniPlayer(
     }
     val threshold = with(LocalDensity.current) { 72.dp.toPx() }
     val isTablet = isTabletOrWideScreen()
-    val shape = if (edgeToEdge && !isTablet) RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp) else RoundedCornerShape(100)
-    val positionedModifier = if (isGlass && edgeToEdge && !isTablet) {
-        modifier.fillMaxWidth()
-    } else {
-        modifier
-            .windowInsetsPadding(
-                WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
-            )
-            .padding(horizontal = 14.dp)
-            .padding(bottom = if (isTablet && edgeToEdge) 14.dp else bottomPadding)
-            .widthIn(max = 680.dp)
-            .fillMaxWidth()
-    }
+    // BitChord's mini-player is a floating frosted pill on every phone layout.
+    // Keep LastWave's gesture, docking, progress and player-expansion plumbing,
+    // but use the same inset/gutter geometry rather than an edge-to-edge tray.
+    val shape = CircleShape
+    val positionedModifier = modifier
+        .windowInsetsPadding(
+            WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
+        )
+        .padding(horizontal = 14.dp)
+        .padding(bottom = if (isTablet && edgeToEdge) 14.dp else bottomPadding)
+        .widthIn(max = 680.dp)
+        .fillMaxWidth()
     Box(
         modifier = positionedModifier
             .then(
@@ -482,35 +481,32 @@ internal fun MiniPlayer(
                     },
                 ) {
                     Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 10.dp)
-                            .collapseVerticalPadding(10.dp, 2.5.dp, compactProgress),
+                        Modifier.fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 8.dp)
+                            .collapseVerticalPadding(8.dp, 2.5.dp, compactProgress),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Box(Modifier.collapseSquare(60.dp, 40.dp, compactProgress)) {
-                            Surface(
-                                // Capsule bar: a circle with the same 10dp gap on every side is
-                                // concentric with the bar's end cap.
-                                shape = if (edgeToEdge && !isTablet) RoundedCornerShape(18.dp) else CircleShape,
-                                color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                                tonalElevation = 2.dp,
+                        // BitChord's compact 40dp square artwork and 8dp corner.
+                        Box(
+                            Modifier
+                                .collapseSquare(40.dp, 36.dp, compactProgress)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant),
+                        ) {
+                            PlayerArtwork(
+                                track = track,
                                 modifier = Modifier.fillMaxSize(),
-                            ) {
-                                PlayerArtwork(
-                                    track = track,
-                                    modifier = Modifier.fillMaxSize(),
-                                    corner = 0.dp,
-                                )
-                            }
+                                corner = 0.dp,
+                            )
                         }
-                        val miniTitleColor = if (LocalIsDarkTheme.current) Color.White else Color.Black
-                        val miniArtistColor = if (LocalIsDarkTheme.current) Color.White.copy(alpha = 0.7f)
-                            else Color.Black.copy(alpha = 0.7f)
-                        Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
+                        Column(
+                            Modifier.weight(1f).padding(start = 10.dp, end = 8.dp),
+                        ) {
                             Text(
                                 track.title,
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = miniTitleColor,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
@@ -518,51 +514,40 @@ internal fun MiniPlayer(
                             Text(
                                 track.artist,
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = miniArtistColor,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
                             )
                         }
-                        // Inner controls sit plain on the glass card (no nested glass).
-                        Surface(
+                        IconButton(
                             onClick = onToggle,
-                            shape = CircleShape,
-                            color = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.size(48.dp).collapseScale(0.85f, compactProgress),
+                            modifier = Modifier.size(40.dp).collapseScale(0.9f, compactProgress),
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 if (state.isBuffering) {
                                     ExpressiveInlineLoadingIndicator(
-                                        size = 24.dp,
-                                        color = androidx.compose.material3.LocalContentColor.current,
-                                        strokeWidth = 2.5.dp,
+                                        size = 22.dp,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        strokeWidth = 2.dp,
                                     )
                                 } else {
-                                    AnimatedPlayPauseIcon(state.isPlaying, Modifier.size(27.dp))
+                                    AnimatedPlayPauseIcon(state.isPlaying, Modifier.size(32.dp))
                                 }
                             }
                         }
-                        FilledTonalIconButton(
+                        Spacer(Modifier.width(8.dp))
+                        IconButton(
                             onClick = onNext,
                             enabled = state.queueSize > 1,
-                            shapes = IconButtonDefaults.shapes(),
-                            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                                disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
-                                disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-                            ),
-                            modifier = Modifier
-                                .padding(start = 8.dp)
-                                .size(44.dp)
-                                .collapseScale(0.85f, compactProgress),
+                            modifier = Modifier.size(40.dp).collapseScale(0.9f, compactProgress),
                         ) {
                             Icon(
                                 Icons.Rounded.SkipNext,
                                 contentDescription = "Next",
-                                modifier = Modifier.size(24.dp),
+                                tint = MaterialTheme.colorScheme.onSurface
+                                    .copy(alpha = if (state.queueSize > 1) 1f else 0.35f),
+                                modifier = Modifier.size(32.dp),
                             )
                         }
                     }
