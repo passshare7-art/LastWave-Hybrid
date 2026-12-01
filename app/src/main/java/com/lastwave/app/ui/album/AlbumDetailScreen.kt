@@ -285,20 +285,33 @@ fun AlbumDetailScreen(
                                         }
                                     }
 
-                                    // Metadata line (Year, Duration)
-                                    val metaText = listOfNotNull(
+                                    // Compact metadata pills keep year and duration easy to scan.
+                                    val albumMeta = listOfNotNull(
                                         data.releaseYear,
                                         data.durationText,
-                                    ).joinToString(" • ")
+                                    )
 
-                                    if (metaText.isNotBlank()) {
+                                    if (albumMeta.isNotEmpty()) {
                                         Spacer(Modifier.height(8.dp))
-                                        Text(
-                                            text = metaText,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            fontWeight = FontWeight.Medium,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
+                                        androidx.compose.foundation.layout.FlowRow(
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                                        ) {
+                                            albumMeta.forEach { meta ->
+                                                Surface(
+                                                    shape = CircleShape,
+                                                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                                ) {
+                                                    Text(
+                                                        text = meta,
+                                                        style = MaterialTheme.typography.labelMedium,
+                                                        fontWeight = FontWeight.Medium,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
+                                                    )
+                                                }
+                                            }
+                                        }
                                     }
                                 }
 
