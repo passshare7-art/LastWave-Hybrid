@@ -1,0 +1,46 @@
+# BitChord UI port plan
+
+## Goal
+
+Use BitChord's UI as the visual and interaction reference while retaining LastWave's playback, audio, service, and data layers.
+
+## Non-negotiable boundaries
+
+- Keep LastWave's playback engine, Media3 player/session, foreground service, audio routing, native USB driver, FLAC addon integration, downloads, and track resolution.
+- Do not replace LastWave's playback engine with BitChord's `MusicOnlyPlayback`, `MediaController`, or BitChord-specific repository/state classes.
+- Port UI presentation and interaction patterns from BitChord, adapting callbacks and state to LastWave's existing ViewModels and player APIs.
+- Keep LastWave's current screens available until their BitChord replacements compile and pass playback regression checks.
+
+## Source findings
+
+### BitChord
+
+- The main Compose app host is in `app/src/main/java/com/music/bitchord/MainActivity.kt`.
+- The app wires its floating navigation through `GlassNavBar`, `FloatingBottomBar`, and `MiniPlayer`.
+- `GlassNavBar` is not a standalone visual: it expects BitChord's `Song`, `MusicOnlyPlayback`, `PlayerDock`, haptics, floating-tab-bar scroll connection, and artwork helpers.
+- The full now-playing screen is `com.music.bitchord.ui.player.NowPlayingScreen`.
+- BitChord's README describes its lossless FLAC/ALAC as a configured module source with YouTube Music fallback. That is distinct from LastWave's addon path; this port must not transplant BitChord's audio-source implementation.
+
+### LastWave
+
+- The app entry activity is `com/lastwave/app/MainActivity.kt`.
+- It hosts the navigation graph inside `PlayerHost`, then `LastWaveNavHost`.
+- The main shell is `com.lastwave.app.ui.shell.MainShell`.
+- The current player UI is hosted by `com.lastwave.app.ui.player.PlayerHost` and its full player implementation.
+- LastWave already has a substantial native playback stack and FLAC/USB-audio dependencies in `app/build.gradle.kts`; those remain authoritative.
+
+## Port sequence
+
+1. Extract the BitChord screen composition and design primitives needed for the primary home/navigation experience.
+2. Create LastWave-facing UI adapters that expose LastWave track metadata, playback state, and transport callbacks in the shape the ported composables need.
+3. Port the floating navigation and mini-player visuals first; do not import BitChord playback/service classes.
+4. Port the full player surface and connect play/pause, seek, previous/next, queue, repeat, shuffle, and favorite actions to LastWave's existing player APIs.
+5. Port remaining library/search/detail surfaces incrementally, keeping LastWave's repositories and navigation destinations.
+6. Build and test after each slice. Specifically verify local FLAC and addon FLAC playback, background playback, lockscreen controls, USB DAC output, queue/seek, and app restart before removing any old UI.
+
+## Current status
+
+- Hybrid fork exists at `passshare7-art/LastWave-Hybrid`.
+- Working branch: `feature/bitchord-ui-port`.
+- Repository metadata and source files have been inspected.
+- No app source files have been modified yet; this document records the integration boundary and implementation sequence.
