@@ -453,6 +453,21 @@ internal fun AlbumRow(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+                if (!badge.isNullOrBlank()) {
+                    Spacer(Modifier.height(5.dp))
+                    Surface(
+                        shape = BadgePillShape,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    ) {
+                        Text(
+                            badge,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+                            maxLines = 1,
+                        )
+                    }
+                }
             }
         }
     }
@@ -494,6 +509,21 @@ internal fun ArtistRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                if (!badge.isNullOrBlank()) {
+                    Spacer(Modifier.height(5.dp))
+                    Surface(
+                        shape = BadgePillShape,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    ) {
+                        Text(
+                            badge,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+                            maxLines = 1,
+                        )
+                    }
+                }
             }
         }
     }
