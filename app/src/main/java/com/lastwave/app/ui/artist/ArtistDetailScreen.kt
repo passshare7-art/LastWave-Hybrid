@@ -505,22 +505,21 @@ fun ArtistDetailScreen(
                                 if (data.tags.isNotEmpty()) {
                                     val tags = data.tags.take(6)
                                     Row(
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .horizontalScroll(rememberScrollState()),
                                     ) {
-                                        tags.forEachIndexed { index, tag ->
-                                            val shape = connectedShape(index, tags.size)
+                                        tags.forEach { tag ->
                                             Surface(
                                                 onClick = { genreBridge.genreExplorer.explore(tag) },
-                                                shape = shape,
+                                                shape = CircleShape,
                                                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                                modifier = Modifier.height(38.dp),
+                                                modifier = Modifier.height(36.dp),
                                             ) {
                                                 Box(
                                                     contentAlignment = Alignment.Center,
-                                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                                    modifier = Modifier.padding(horizontal = 14.dp),
                                                 ) {
                                                     Text(
                                                         text = tag,
