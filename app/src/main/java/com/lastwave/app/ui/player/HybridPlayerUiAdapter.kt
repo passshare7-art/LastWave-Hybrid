@@ -66,8 +66,8 @@ fun PlayableTrack.toHybridTrackUi(): HybridTrackUi = HybridTrackUi(
 
 /** Transport remains delegated to the existing LastWave player instance. */
 fun MusicPlayer.toHybridPlayerUiActions(): HybridPlayerUiActions = HybridPlayerUiActions(
-    onPrevious = ::previous,
-    onPlayPause = ::togglePlayPause,
-    onNext = ::next,
-    onSeekTo = ::seekTo,
+    onPrevious = this::previous,
+    onPlayPause = this::togglePlayPause,
+    onNext = this::next,
+    onSeekTo = this::seekTo,
 )
